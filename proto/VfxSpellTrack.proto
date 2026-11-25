@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+option csharp_namespace = "RebornFrame.Spell.Vfx";
+
+// 一条 Visual Effect Graph 轨道。prefab_key 是带 VisualEffect 的 Resources 路径，或预先登记的键。
+message VfxSpellTrackConfig {
+  string prefab_key = 1;
+  bool detach = 2;
+}
