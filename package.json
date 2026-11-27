@@ -1,11 +1,11 @@
 {
   "name": "com.reborn.spell.vfxgraph",
   "displayName": "技能新版粒子轨道",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "unity": "6000.0",
   "description": "用 Visual Effect Graph 播放技能表现轨道。",
   "dependencies": {
-    "com.reborn.spell": "1.2.0",
+    "com.reborn.spell": "1.3.0",
     "com.reborn.protobuf": "1.0.0",
     "com.unity.visualeffectgraph": "17.6.0"
   }

@@ -114,6 +114,22 @@ namespace RebornFrame.Spell.Vfx
                 if (Application.isPlaying) UnityEngine.Object.Destroy(_instance);
                 else UnityEngine.Object.DestroyImmediate(_instance);
             }
+
+            public void Show(int frame, bool play)
+            {
+                if (_instance == null) return;
+
+                if (_detach) _instance.transform.SetParent(null, true);
+
+                _instance.SetActive(true);
+                var effect = _instance.GetComponent<VisualEffect>();
+                effect.Reinit();
+                var steps = frame < 0 ? 0u : (uint)frame;
+                if (steps > 0 && SpellPresentation.FrameDuration > 0f)
+                    effect.Simulate(SpellPresentation.FrameDuration, steps);
+                effect.pause = !play;
+                if (play) effect.Play();
+            }
         }
     }
 }
